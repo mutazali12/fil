@@ -1,1 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقرير توريد فلاتر زيت هيدروليك - شركة طيبة</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+    :root {
+      --primary: #0f2c59;
+      --secondary: #1e4b8f;
+      --accent: #d97706;
+      --bg-light: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background-color: #e2e8f0;
+      color: var(--text-main);
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    /* شريط الأدوات العلوي (يختفي عند الطباعة) */
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 15px auto;
+      background: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-print {
+      background-color: var(--primary);
+      color: #fff;
+    }
+    .btn-print:hover {
+      background-color: var(--secondary);
+    }
+
+    .btn-add {
+      background-color: #059669;
+      color: #fff;
+    }
+    .btn-add:hover {
+      background-color: #047857;
+    }
+
+    /* ورقة التقرير بمقاس A4 */
+    .page-container {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 15mm 16mm;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* الترويسة */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .company-info-ar h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .company-info-ar p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .company-info-ar span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .logo-badge {
+      width: 72px;
+      height: 72px;
+      border: 2.5px solid var(--primary);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+      text-align: center;
+    }
+
+    .logo-badge strong {
+      font-size: 18px;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .logo-badge small {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .company-info-en {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .company-info-en h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .company-info-en p {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* عنوان المستند */
+    .doc-banner {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--accent);
+      padding: 10px 15px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 4px;
+    }
+
+    .doc-banner h3 {
+      font-size: 17px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .doc-meta {
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .doc-meta span {
+      display: block;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* بيانات المعدة والتوريد */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      margin-bottom: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 12px 15px;
+      border-radius: 6px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .meta-item label {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 115px;
+    }
+
+    .meta-item input {
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      width: 100%;
+      background: transparent;
+      outline: none;
+    }
+
+    .meta-item input:focus {
+      background-color: #fef3c7;
+      border-radius: 3px;
+      padding: 0 4px;
+    }
+
+    /* جدول الفلاتر */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+    }
+
+    thead {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+    }
+
+    td {
+      padding: 9px 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--bg-light);
+    }
+
+    td.text-right {
+      text-align: right;
+    }
+
+    .code-badge {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      display: inline-block;
+    }
+
+    .spec-badge {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 12px;
+    }
+
+    td input.qty-input {
+      width: 48px;
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    td input.text-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .del-btn {
+      background: #ef4444;
+      color: white;
+      padding: 2px 7px;
+      font-size: 11px;
+      border-radius: 4px;
+    }
+
+    /* ملخص الكميات والملاحظات الفنية */
+    .summary-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .summary-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tech-notes {
+      border: 1px solid #fcd34d;
+      background-color: #fffbeb;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    .tech-notes h4 {
+      font-size: 13.5px;
+      color: #b45309;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .tech-notes ul {
+      padding-right: 18px;
+      font-size: 12px;
+      color: #78350f;
+    }
+
+    .tech-notes li {
+      margin-bottom: 4px;
+    }
+
+    /* التوقيعات */
+    .signatures {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 10px;
+    }
+
+    .sig-box p {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 35px;
+    }
+
+    .sig-line {
+      border-top: 1.5px solid var(--text-muted);
+      width: 80%;
+      margin: 0 auto;
+      padding-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* التذييل */
+    .footer {
+      border-top: 2px solid var(--primary);
+      padding-top: 8px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* إعدادات الطباعة */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .toolbar, .no-print {
+        display: none !important;
+      }
+      .page-container {
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+        padding: 10mm 12mm;
+      }
+      td input.qty-input {
+        border: none;
+        background: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التحكم -->
+  <div class="toolbar no-print">
+    <div class="toolbar-title">معاينة نموذج التوريد (يمكنك تعديل البيانات والكميات مباشرة قبل الطباعة)</div>
+    <div class="btn-group">
+      <button class="btn-add" onclick="addRow()">+ إضافة بند فلتر</button>
+      <button class="btn-print" onclick="window.print()">طباعة / حفظ PDF</button>
+    </div>
+  </div>
+
+  <!-- ورقة التقرير -->
+  <div class="page-container">
+    <div>
+      <!-- ترويسة شركة طيبة -->
+      <header class="header">
+        <div class="company-info-ar">
+          <h1>شركة طيبة</h1>
+          <p>لصيانة المعدات الثقيلة ومولدات الكهرباء</p>
+          <span>الجيزة - الوراق - شارع 10 | قسم الصيانة وقطع الغيار</span>
+        </div>
+
+        <div class="logo-badge">
+          <strong>طيبة</strong>
+          <small>TIBA ENG.</small>
+        </div>
+
+        <div class="company-info-en">
+          <h2>TIBA COMPANY</h2>
+          <p>Heavy Equipment &amp; Generators Maintenance</p>
+          <p style="font-size: 10px;">Hydraulic &amp; Electronic Diagnostics Div.</p>
+        </div>
+      </header>
+
+      <!-- عنوان التقرير -->
+      <div class="doc-banner">
+        <h3>تقرير ومواصفات توريد فلاتر زيت هيدروليك</h3>
+        <div class="doc-meta">
+          <span>رقم المستند: <em id="docNumber" style="font-style:normal; color:var(--secondary);">TB-HYD-2026-084</em></span>
+          <span>التاريخ: <em id="docDate" style="font-style:normal;"></em></span>
+        </div>
+      </div>
+
+      <!-- بيانات المعدة -->
+      <section class="meta-grid">
+        <div class="meta-item">
+          <label>نوع المعدة / الطراز:</label>
+          <input type="text" value="رافعة شاحنة XCMG QY70K / QY70K-I" />
+        </div>
+        <div class="meta-item">
+          <label>الجهة الطالبة / الموقع:</label>
+          <input type="text" value="إدارة الصيانة الميدانية - الورش الرئيسية" />
+        </div>
+        <div class="meta-item">
+          <label>المنظومة المستهدفة:</label>
+          <input type="text" value="الدائرة الهيدروليكية للهيكل العلوي والبايلوت" />
+        </div>
+        <div class="meta-item">
+          <label>المرجع الفني:</label>
+          <input type="text" value="كتالوج الصيانة (صفحات 83، 85، 96-98)" />
+        </div>
+      </section>
+
+      <!-- جدول الفلاتر -->
+      <table id="filtersTable">
+        <thead>
+          <tr>
+            <th style="width: 40px;">م</th>
+            <th>بيان الفلتر</th>
+            <th>رقم قطعة XCMG</th>
+            <th>الموديل الصناعي</th>
+            <th>دقة الترشيح / التدفق</th>
+            <th style="width: 65px;">الكمية</th>
+            <th>الوظيفة وملاحظات التركيب</th>
+            <th class="no-print" style="width: 45px;">حذف</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr>
+            <td>1</td>
+            <td class="text-right"><strong>فلتر خط الراجع</strong><br><small style="color:#64748b;">Hydraulic Return Filter</small></td>
+            <td><span class="code-badge">860126517</span><br><small style="color:#64748b;">قلب: 803108818</small></td>
+            <td><span class="spec-badge">RFA-800×20</span></td>
+            <td>20 ميكرون (20µm)<br>800 لتر/دقيقة</td>
+            <td><input type="number" class="qty-input" value="1" min="1" onchange="updateTotal()" /></td>
+            <td class="text-right"><input type="text" class="text-input" value="تنقية الزيت الراجع إلى الخزان الرئيسي (صفحة 83)" /></td>
+            <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">×</button></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="text-right"><strong>فلتر خط الضغط العالي / البايلوت</strong><br><small style="color:#64748b;">High Pressure Line Filter</small></td>
+            <td><span class="code-badge">803100041</span></td>
+            <td><span class="spec-badge">PLF-C30×10-P/XZ</span></td>
+            <td>10 ميكرون (10µm)<br>ضغط عالي</td>
+            <td><input type="number" class="qty-input" value="1" min="1" onchange="updateTotal()" /></td>
+            <td class="text-right"><input type="text" class="text-input" value="حماية صمامات التناسب والبايلوت من الانسداد (صفحة 85)" /></td>
+            <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">×</button></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="text-right"><strong>فلتر خط السحب (مصفاة الخزان)</strong><br><small style="color:#64748b;">Hydraulic Suction Filter</small></td>
+            <td><span class="code-badge">860126513</span><br><small style="color:#64748b;">تجميعة: 803100039</small></td>
+            <td><span class="spec-badge">TF-800×180</span></td>
+            <td>180 ميكرون (180µm)<br>800 لتر/دقيقة</td>
+            <td><input type="number" class="qty-input" value="1" min="1" onchange="updateTotal()" /></td>
+            <td class="text-right"><input type="text" class="text-input" value="مصفاة معدنية داخل خزان الهيدروليك لحماية الطلمبة" /></td>
+            <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">×</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- إجمالي القطع -->
+      <div class="summary-row">
+        <div class="summary-box">
+          إجمالي عدد الفلاتر المطلوب توريدها: <span id="totalQty" style="color:var(--accent); font-size:15px;">3</span> قطع
+        </div>
+      </div>
+
+      <!-- ملاحظات فنية -->
+      <div class="tech-notes">
+        <h4>ملاحظات وتوصيات فنية معتمدة قبل الاستلام والتركيب:</h4>
+        <ul>
+          <li><strong>أهمية فلتر البايلوت (10 ميكرون):</strong> انسداد أو تلف الفلتر كود <code>803100041</code> يسبب انخفاض ضغط البايلوت أو مرور شوائب دقيقة تؤدي إلى تعليق صمامات التناسب المسؤولة عن حركات اللف والتلسكوب.</li>
+          <li><strong>المطابقة الميدانية:</strong> يُراعى مطابقة الأرقام المحفورة على غطاء وقاعدة كل فلتر بالمعدة وأبعاد حلقات الإحكام (O-Rings) قبل التركيب النهائي.</li>
+          <li><strong>مواصفات الزيت الموصى بها:</strong> الالتزام بدرجة لزوجة زيت الهيدروليك المعتمدة في الفصل العاشر من دليل الصيانة وتنفيس الهواء من الدائرة بعد التغيير.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- التوقيعات والتذييل -->
+    <div>
+      <div class="signatures">
+        <div class="sig-box">
+          <p>إعداد المهندس المختص</p>
+          <div class="sig-line">الاسم والتوقيع</div>
+        </div>
+        <div class="sig-box">
+          <p>أمين المخزن / المشتريات</p>
+          <div class="sig-line">الاستلام والمطابقة</div>
+        </div>
+        <div class="sig-box">
+          <p>اعتماد الإدارة الفنية</p>
+          <div class="sig-line">ختم شركة طيبة</div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>شركة طيبة لصيانة المعدات الثقيلة ومولدات الكهرباء - قسم الهندسة والخدمات الفنية</span>
+        <span>صفحة 1 من 1</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // تعيين تاريخ اليوم تلقائياً
+    document.addEventListener("DOMContentLoaded", () => {
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString("ar-EG", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+      document.getElementById("docDate").textContent = formattedDate;
+      updateTotal();
+    });
+
+    // تحديث إجمالي الكميات وإعادة ترقيم الصفوف
+    function updateTotal() {
+      const rows = document.querySelectorAll("#tableBody tr");
+      let total = 0;
+      rows.forEach((row, index) => {
+        row.cells[0].textContent = index + 1;
+        const qtyInput = row.querySelector(".qty-input");
+        if (qtyInput) {
+          total += parseInt(qtyInput.value, 10) || 0;
+        }
+      });
+      document.getElementById("totalQty").textContent = total;
+    }
+
+    // إضافة صف فلتر جديد
+    function addRow() {
+      const tbody = document.getElementById("tableBody");
+      const rowCount = tbody.rows.length + 1;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${rowCount}</td>
+        <td class="text-right"><input type="text" class="text-input" placeholder="اسم الفلتر..." style="font-weight:700;" /></td>
+        <td><input type="text" class="text-input" placeholder="رقم القطعة..." style="text-align:center; font-family:monospace;" /></td>
+        <td><input type="text" class="text-input" placeholder="الموديل..." style="text-align:center; font-family:monospace;" /></td>
+        <td><input type="text" class="text-input" placeholder="المواصفات..." style="text-align:center;" /></td>
+        <td><input type="number" class="qty-input" value="1" min="1" onchange="updateTotal()" /></td>
+        <td class="text-right"><input type="text" class="text-input" placeholder="ملاحظات التركيب..." /></td>
+        <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">×</button></td>
+      `;
+      tbody.appendChild(tr);
+      updateTotal();
+    }
+
+    // حذف صف
+    function deleteRow(btn) {
+      const row = btn.closest("tr");
+      row.remove();
+      updateTotal();
+    }
+  </script>
+</body>
+</html>
 
